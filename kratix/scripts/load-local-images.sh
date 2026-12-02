@@ -8,10 +8,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 KIND_CLUSTER="${KIND_CLUSTER:-rc-demos}"
 REGISTRY="ghcr.io/runtimeconditions"
+TAG="$("${SCRIPT_DIR}/image-tag.sh")"
 
 build() {
   printf '[platform-demo] building %s\n' "$1"
-  docker build -q -t "${REGISTRY}/$1:latest" "${@:2}"
+  docker build -q -t "${REGISTRY}/$1:${TAG}" "${@:2}"
 }
 
 build application-release-pipeline "${REPO_ROOT}/kratix/promises/application-release/pipeline"
@@ -21,7 +22,7 @@ build todos-api "${REPO_ROOT}/apps/todos-api"
 build request-logger "${REPO_ROOT}/apps/request-logger-http"
 
 for image in application-release-pipeline redis-pipeline todos-api request-logger; do
-  kind load docker-image "${REGISTRY}/${image}:latest" --name "${KIND_CLUSTER}"
+  kind load docker-image "${REGISTRY}/${image}:${TAG}" --name "${KIND_CLUSTER}"
 done
 
 printf '[platform-demo] local images loaded into kind cluster %s\n' "${KIND_CLUSTER}"

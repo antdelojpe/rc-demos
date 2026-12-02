@@ -23,7 +23,7 @@ metadata:
   name: ${name}
   namespace: demo
 spec:
-  image: ghcr.io/runtimeconditions/request-logger:latest
+  image: ghcr.io/runtimeconditions/request-logger:v0.1.0
   imagePullPolicy: Always
   port: 8080
   readinessPath: /ready

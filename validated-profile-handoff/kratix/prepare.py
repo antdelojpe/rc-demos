@@ -16,7 +16,7 @@ def request(bundle, name):
         "apiVersion": "platform.demoteam.io/v1alpha1", "kind": "ValidatedApplicationRelease",
         "metadata": {"name": name, "namespace": "demo"},
         "spec": {
-            "image": "ghcr.io/runtimeconditions/request-logger:latest", "imagePullPolicy": "IfNotPresent",
+            "image": "ghcr.io/runtimeconditions/request-logger:v0.1.0", "imagePullPolicy": "IfNotPresent",
             "profile": (bundle / "profile.yaml").read_text(),
             "catalog": {"configMapRef": {"name": "platform-api-catalog", "namespace": "platform-demo-system"}},
             "handoff": {

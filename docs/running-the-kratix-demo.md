@@ -30,14 +30,19 @@ kratix/scripts/06-demo-breaking-change.sh
 
 ## Demo images
 
-The image names used by the manifests are intended to live under
-`ghcr.io/runtimeconditions/` once publishing workflows are split out:
+The manifests reference four images under `ghcr.io/runtimeconditions/`, all pinned
+to the same version tag:
 
 - `redis-pipeline`
 - `application-release-pipeline`
 - `todos-api`
 - `request-logger`
 
-Until the `ghcr.io/runtimeconditions/*` images are published, a KinD cluster
-can use images built from this checkout: run `kratix/scripts/load-local-images.sh`
+`kratix/scripts/image-tag.sh` prints that tag and fails if the references disagree
+or use `latest`. Pushing a git tag with the same name runs
+`.github/workflows/publish-images.yaml`, which builds and publishes the four images.
+To release new images, change the tag in the manifests and push the matching git tag.
+
+Until a tag is published, a KinD cluster can use images built from this checkout:
+run `kratix/scripts/load-local-images.sh`, which builds them under the pinned tag,
 and then the scripts above with `IMAGE_PULL_POLICY=IfNotPresent`.

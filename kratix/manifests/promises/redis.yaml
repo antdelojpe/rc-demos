@@ -43,5 +43,5 @@ spec:
           spec:
             containers:
               - name: configure
-                image: ghcr.io/runtimeconditions/redis-pipeline:latest
+                image: ghcr.io/runtimeconditions/redis-pipeline:v0.1.0
                 imagePullPolicy: Always

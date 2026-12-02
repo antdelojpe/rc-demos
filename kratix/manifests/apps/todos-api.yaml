@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: todos-api
-          image: ghcr.io/runtimeconditions/todos-api:latest
+          image: ghcr.io/runtimeconditions/todos-api:v0.1.0
           imagePullPolicy: Always
           ports:
             - name: http

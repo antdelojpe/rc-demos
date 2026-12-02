@@ -85,5 +85,5 @@ spec:
                   resourceNamespace: platform-demo-system
             containers:
               - name: resolver
-                image: ghcr.io/runtimeconditions/application-release-pipeline:latest
+                image: ghcr.io/runtimeconditions/application-release-pipeline:v0.1.0
                 imagePullPolicy: Always

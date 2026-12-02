@@ -1,0 +1,63 @@
+name: Publish demo images
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/publish-images.yaml"
+      - "kratix/**"
+      - "validated-profile-handoff/kratix/**"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  image-tag:
+    name: Image references share one immutable tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: tag
+        run: echo "tag=$(kratix/scripts/image-tag.sh)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    name: Publish ${{ matrix.image }}
+    if: github.ref_type == 'tag'
+    needs: image-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - image: application-release-pipeline
+            context: kratix/promises/application-release/pipeline
+          - image: redis-pipeline
+            context: kratix/promises/redis/pipeline
+          - image: todos-api
+            context: apps/todos-api
+          - image: request-logger
+            context: apps/request-logger-http
+    steps:
+      - uses: actions/checkout@v7
+      - name: Git tag matches the tag the manifests pin
+        env:
+          PINNED: ${{ needs.image-tag.outputs.tag }}
+        run: test "${GITHUB_REF_NAME}" = "${PINNED}"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          push: true
+          tags: ghcr.io/runtimeconditions/${{ matrix.image }}:${{ github.ref_name }}

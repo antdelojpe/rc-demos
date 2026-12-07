@@ -1,0 +1,19 @@
+# Rejected by the CRD itself (a CEL rule in the schema), with or without the
+# admission webhook installed.
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsProfile
+metadata:
+  name: invalid-duplicate-names
+workload:
+  uri: github.com/runtimeconditions/rc-demos/helm-chart-demo
+  version: dev
+extensions: []
+conditions:
+  - name: same-name
+    kind: api
+    interface:
+      type: http
+  - name: same-name
+    kind: api
+    interface:
+      type: http

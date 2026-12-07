@@ -1,0 +1,16 @@
+# Passes the CRD schema (the extension is a well-formed URI) but the extension
+# cannot be resolved, so only the admission webhook can reject it.
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsProfile
+metadata:
+  name: invalid-extension
+workload:
+  uri: github.com/runtimeconditions/rc-demos/helm-chart-demo
+  version: dev
+extensions:
+  - https://example.invalid/does-not-exist/runtimeconditions.extension.yaml
+conditions:
+  - name: todos-api
+    kind: api
+    interface:
+      type: http

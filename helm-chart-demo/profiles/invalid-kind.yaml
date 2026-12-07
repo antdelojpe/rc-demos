@@ -1,0 +1,16 @@
+# The extension resolves, but it does not define the Condition kind used below,
+# so only the admission webhook can reject it.
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsProfile
+metadata:
+  name: invalid-kind
+workload:
+  uri: github.com/runtimeconditions/rc-demos/helm-chart-demo
+  version: dev
+extensions:
+  - https://runtimeconditions.io/extensions/rc/common-integrations:v1alpha2
+conditions:
+  - name: mystery
+    kind: made-up-kind
+    interface:
+      type: nonsense

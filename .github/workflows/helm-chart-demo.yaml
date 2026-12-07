@@ -1,0 +1,35 @@
+name: Helm chart demo
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/helm-chart-demo.yaml"
+      - "helm-chart-demo/**"
+      - "artifacts/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/helm-chart-demo.yaml"
+      - "helm-chart-demo/**"
+      - "artifacts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  helm-chart-demo:
+    name: CRD chart with and without the admission webhook
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install KinD
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          install_only: true
+      - name: Run the demo
+        run: helm-chart-demo/scripts/run-demo.sh

@@ -65,6 +65,7 @@ lighter-weight experiments.
 | [`validated-profile-handoff/`](validated-profile-handoff/) | Verifying trusted upstream validation evidence for exact Profile and extension artifacts before consumer support evaluation |
 | [`dev-container-profile/`](dev-container-profile/) | Development scaffold and acceptance contract for a build-time Profile composition demo |
 | [`cilium-policy/`](cilium-policy/) | A complete KinD, Cilium, Backstage, and microservice lab for building an RCProfile-to-CiliumNetworkPolicy adapter |
+| [`helm-chart-demo/`](helm-chart-demo/) | Installs the CRD from its Helm chart on KinD, with and without the admission webhook, and shows the webhook rejecting invalid Profiles |
 
 ## Documentation
 
@@ -85,6 +86,8 @@ Each demo has its own guide:
 - [Dev-container Profile](dev-container-profile/README.md): build-time Profile
   composition; start from [PROJECT-BRIEF.md](dev-container-profile/PROJECT-BRIEF.md),
   design notes in [COMPOSITION-NOTES.md](dev-container-profile/COMPOSITION-NOTES.md)
+- [Helm chart demo](helm-chart-demo/README.md): the CRD chart with and without the
+  admission webhook, and the invalid Profiles the webhook rejects
 - [Cilium policy lab](cilium-policy/README.md): RCProfile-to-CiliumNetworkPolicy
   adapter; contract in [docs/adapter-contract.md](cilium-policy/docs/adapter-contract.md),
   setup in [docs/manual-install.md](cilium-policy/docs/manual-install.md)

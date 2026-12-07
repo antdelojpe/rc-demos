@@ -11,6 +11,7 @@ Each demo has its own workflow under [`.github/workflows/`](.github/workflows):
 | `portable-profile.yaml` | `portable-profile/` |
 | `validated-profile-handoff.yaml` | `validated-profile-handoff/` |
 | `dev-container-profile.yaml` | `dev-container-profile/` |
+| `helm-chart-demo.yaml` | `helm-chart-demo/` |
 
 ## Changing a demo
 

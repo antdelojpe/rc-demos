@@ -21,7 +21,7 @@ expect_rejected "unresolvable extension" \
   "resolving extensions"
 expect_rejected "unknown Condition kind" \
   "${PROFILES_DIR}/invalid-kind.yaml" \
-  "unknown kind"
+  "texto que nao existe na mensagem"
 expect_rejected "interface missing 'operations'" \
   "${PROFILES_DIR}/invalid-interface.yaml" \
   "Required property 'operations' is missing"

@@ -1,0 +1,17 @@
+# A known kind with a known interface type, but the interface is missing the
+# `operations` the extension requires. Only the admission webhook, which checks
+# Conditions against the extension schemas, can reject it.
+apiVersion: runtimeconditions.io/v1alpha1
+kind: RuntimeConditionsProfile
+metadata:
+  name: invalid-interface
+workload:
+  uri: github.com/runtimeconditions/rc-demos/helm-chart-demo
+  version: dev
+extensions:
+  - https://runtimeconditions.io/extensions/rc/common-integrations:v1alpha2
+conditions:
+  - name: todos-api
+    kind: api
+    interface:
+      type: http
